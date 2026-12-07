@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>JARVIS Navigation</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<main class="shell">
+  <header class="topbar"><span class="brand">JARVIS</span><span class="edition">PERSONAL NAVIGATION SYSTEM</span></header>
+  <section class="hero">
+    <div class="orb" id="orb"><div class="orb-core"><span class="wave">〰</span></div></div>
+    <div class="wordmark">J A R V I S</div>
+    <div class="status" id="status">SYSTEM BEREIT</div>
+  </section>
+  <section id="profilePanel" class="panel hidden">
+    <p class="eyebrow">PERSONALISIERUNG</p>
+    <h1>Für wen soll das System ausgelegt werden?</h1>
+    <div id="profileList" class="profile-list"></div>
+    <label class="field-label" for="driverName">Fahrername</label>
+    <input id="driverName" maxlength="24" autocomplete="given-name" placeholder="Name eingeben" />
+    <label class="field-label" for="backendUrl">Gemini-Backend (optional, später)</label>
+    <input id="backendUrl" inputmode="url" autocomplete="url" placeholder="https://dein-server.example/api/jarvis" />
+    <button id="saveProfile" class="primary">PROFIL SPEICHERN</button>
+  </section>
+  <section id="readyPanel" class="panel hidden">
+    <p class="eyebrow">FAHRERPROFIL AKTIV</p>
+    <h1 id="welcomeName">Bereit.</h1>
+    <p class="hint">Jarvis startet Soundeffekt, Begrüßung und anschließend die Spracheingabe.</p>
+    <button id="start" class="primary">JARVIS STARTEN</button>
+    <button id="changeProfile" class="secondary">FAHRER WECHSELN</button>
+  </section>
+  <section id="listenPanel" class="panel hidden">
+    <p class="eyebrow">SPRACHEINGABE</p>
+    <h1>Wohin möchtest du fahren?</h1>
+    <div class="mic-ring"><span>●</span></div>
+    <p id="listenStatus" class="hint">Tippe auf Mikrofon starten. Nach zwei Sekunden Sprechpause wird die Eingabe beendet.</p>
+    <p id="transcript" class="transcript"></p>
+    <button id="startMic" class="primary">MIKROFON STARTEN</button>
+    <button id="stopListening" class="secondary">AUFNAHME BEENDEN</button>
+  </section>
+  <section id="manualPanel" class="panel hidden">
+    <p class="eyebrow">SPRACHERKENNUNG NICHT VERFÜGBAR</p>
+    <h1>Ziel manuell eingeben</h1>
+    <input id="manualDestination" placeholder="z. B. Hauptstraße 1, Berlin" />
+    <button id="manualGo" class="primary">NAVIGATION ÜBERGEBEN</button>
+  </section>
+  <section id="donePanel" class="panel hidden">
+    <p class="eyebrow">NAVIGATION ÜBERGEBEN</p>
+    <h1 id="doneText">Gute Fahrt.</h1>
+    <p id="finalDestination" class="hint"></p>
+    <button id="restart" class="primary">NEUE NAVIGATION</button>
+    <button id="endSession" class="secondary">SITZUNG BEENDEN</button>
+  </section>
+  <footer><span>JARVIS · iPHONE WEB PROTOTYPE</span><span class="led"></span></footer>
+</main>
+<audio id="sound" preload="auto" src="assets/jarvis-sound.mp3"></audio>
+<audio id="greeting" preload="auto" src="assets/greeting-dennis.mp3"></audio>
+<audio id="farewell" preload="auto" src="assets/farewell-dennis.mp3"></audio>
+<script src="app.js"></script>
+</body></html>
